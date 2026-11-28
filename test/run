@@ -1,0 +1,41 @@
+#!/bin/sh
+# Checks the Neovim configuration. Run it after every change to nvim/:
+#
+#   test/run            everything
+#   test/run code       only test/code_spec.lua (any spec name works)
+#
+# Steps: Lua formatting, shell script lint, a start without messages, then the specs: every key
+# from keymaps.lua typed into a real Neovim. The first run installs the plugins and language
+# tools into the sandbox described in test/nv, which takes a few minutes.
+set -eu
+
+cd "$(dirname "$0")/.."
+SANDBOX=${DOTFILES_TEST_HOME:-$HOME/.cache/dotfiles-test}
+export DOTFILES_TEST_HOME="$SANDBOX"
+TOOLS="$SANDBOX/data/nvim/mason/bin"
+
+say() { printf '\n==> %s\n' "$1"; }
+
+if [ ! -x "$TOOLS/stylua" ]; then
+  say "First run: installing plugins and language tools into $SANDBOX"
+  test/nv --headless "+lua require('config.languages').install()" +qa
+fi
+
+if [ $# -eq 0 ]; then
+  say "Lua formatting"
+  (cd nvim && "$TOOLS/stylua" --check lua after init.lua)
+  (cd test && "$TOOLS/stylua" --check .)
+
+  say "Shell scripts"
+  "$TOOLS/shellcheck" install.sh test/nv test/run test/child-nvim
+
+  say "Neovim starts without messages"
+  messages=$(test/nv --headless "+lua io.stdout:write(vim.trim(vim.fn.execute('messages')))" +qa 2>/dev/null)
+  if [ -n "$messages" ]; then
+    printf '%s\n' "$messages"
+    exit 1
+  fi
+fi
+
+say "Keys"
+SPEC="${1:-*}" test/nv --headless -c "luafile test/minitest.lua"

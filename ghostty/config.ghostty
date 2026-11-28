@@ -1,0 +1,34 @@
+# Linked to ~/.config/ghostty by install.sh. Reload inside Ghostty with Cmd+Shift+, .
+# All options with documentation: `ghostty +show-config --default --docs`.
+
+# --- Look (same palette as Neovim; both ship it, nothing to install) ---
+theme = Catppuccin Mocha
+
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+
+cursor-style = block
+cursor-style-blink = false
+
+# --- Behaviour ---
+# Left Option acts as Alt, so Alt shortcuts reach the shell and Neovim (fzf Alt-C, Alt-b/f).
+# Right Option still types special characters.
+macos-option-as-alt = left
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+# Reopen the previous windows, tabs and splits on launch.
+window-save-state = always
+# Make ssh sessions work on hosts that do not know Ghostty's terminal type.
+shell-integration-features = ssh-env,ssh-terminfo
+
+# --- Default keys worth knowing (not redefined here) ---
+# Cmd+D / Cmd+Shift+D        split right / down
+# Cmd+[ / Cmd+]              previous / next split
+# Cmd+Opt+arrows             move to the split in that direction
+# Cmd+Ctrl+arrows            resize the split
+# Cmd+Shift+Enter            zoom the current split
+# Cmd+T, Cmd+1..9            new tab, go to tab

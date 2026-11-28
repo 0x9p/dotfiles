@@ -1,0 +1,5 @@
+#!/bin/sh
+# The Neovim that the tests type into. mini.test starts it with --clean, which would skip the
+# configuration; the configuration is what is being tested, so that flag is dropped.
+[ "${1:-}" = "--clean" ] && shift
+exec nvim "$@"

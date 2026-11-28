@@ -1,0 +1,32 @@
+# Linked to ~/.config/mise/config.toml by install.sh: the tools available in every directory.
+# mise downloads prebuilt binaries, so this works the same on Intel and Apple Silicon.
+#
+#   mise install      install everything listed here (install.sh does this)
+#   mise upgrade      move "latest" tools to their newest release
+#   mise ls           show what is installed and which file asked for it
+#
+# A project can override any version with its own mise.toml.
+
+[tools]
+# --- Language runtimes ---
+go = "1.26.10"
+node = "24.22.2"
+
+# --- Editor ---
+neovim = "0.12"          # 0.12+ is required (built-in plugin manager and LSP client)
+tree-sitter = "latest"   # compiles syntax parsers for nvim-treesitter
+ripgrep = "latest"       # text search behind every grep picker
+fd = "latest"            # file search; also finds the repositories of a workspace
+lazygit = "latest"       # optional terminal git UI (<Space>gL in Neovim)
+
+# --- Shell ---
+starship = "latest"      # prompt
+fzf = "latest"           # fuzzy finder: Ctrl-R history, Ctrl-T files, Alt-C cd
+zoxide = "latest"        # `z <part of path>` jumps to a frequently used directory
+bat = "latest"           # `cat` with syntax highlighting
+eza = "latest"           # `ls` replacement with git status and icons
+
+# --- Documents and diagrams ---
+d2 = "latest"            # text-to-diagram compiler
+glow = "latest"          # Markdown reader for the terminal
+"github:RivoLink/leaf" = "latest"   # Markdown previewer; not in the mise registry, taken from GitHub releases

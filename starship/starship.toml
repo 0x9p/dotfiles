@@ -1,0 +1,18 @@
+# Linked to ~/.config/starship.toml by install.sh.
+# Starship defaults are kept; only the differences are listed. Reference: https://starship.rs/config/
+
+add_newline = false
+
+[directory]
+# Inside a repository show the path from the repository root, e.g. `api-service/src/handlers`.
+truncate_to_repo = true
+truncation_length = 4
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+# Shown while the zsh line editor is in vi normal mode.
+vimcmd_symbol = "[❮](bold blue)"
+
+[cmd_duration]
+min_time = 2000

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Starts Neovim with the configuration from this repository inside a sandbox.
+#
+# Plugins, language tools and editor state go to $DOTFILES_TEST_HOME (default:
+# ~/.cache/dotfiles-test), so the real ~/.config, ~/.local/share and ~/.local/state are not
+# touched. Arguments are passed to nvim unchanged:
+#
+#   test/nv                       open the sandboxed editor
+#   test/nv --headless ... +qa    run it without a screen
+set -eu
+
+DOTFILES=$(cd "$(dirname "$0")/.." && pwd)
+SANDBOX=${DOTFILES_TEST_HOME:-$HOME/.cache/dotfiles-test}
+
+mkdir -p "$SANDBOX/config" "$SANDBOX/data" "$SANDBOX/state" "$SANDBOX/cache"
+ln -sfn "$DOTFILES/nvim" "$SANDBOX/config/nvim"
+
+export XDG_CONFIG_HOME="$SANDBOX/config"
+export XDG_DATA_HOME="$SANDBOX/data"
+export XDG_STATE_HOME="$SANDBOX/state"
+export XDG_CACHE_HOME="$SANDBOX/cache"
+# Neovim, node and go come from the tool list in this repository, installed or not.
+export MISE_GLOBAL_CONFIG_FILE="$DOTFILES/mise/config.toml"
+exec mise exec -- nvim "$@"
